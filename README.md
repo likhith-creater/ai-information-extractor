@@ -1,73 +1,106 @@
-# AI Information Extractor 🤖
+# 🤖 AI Information Extractor
 
-An LLM-powered application that extracts information from unstructured text and returns validated JSON.
+An AI-powered application that extracts meaningful information from unstructured text and converts it into structured JSON.
 
-## Features
+Built using Python, Ollama, Llama 3.2, Pydantic and Streamlit.
 
-- Extract name, email, phone, education, skills, experience and location.
-- Uses a system prompt to guide extraction behaviour.
-- Requests schema-constrained JSON from a local LLM.
-- Validates the response with Pydantic.
-- Displays results in a Streamlit interface.
-- Downloads the extracted result as a JSON file.
+## 📌 About This Project
 
-## Technology
+This project is part of my daily AI Engineer learning journey.
+
+Today, I learned how System Prompts and Structured Outputs work in Large Language Models (LLMs).
+
+Instead of just learning the theory, I wanted to implement these concepts in a practical application.
+
+So, I built an AI Information Extractor that takes unstructured text, understands the content using an LLM, extracts important information and returns it in a predefined JSON structure.
+
+## 🎯 Features
+
+- Extract names, email addresses and phone numbers.
+- Identify education and technical skills.
+- Extract experience and location.
+- Generate AI-powered summaries.
+- Convert unstructured text into structured JSON.
+- Validate AI responses using Pydantic.
+- Download extracted information as a JSON file.
+- Run AI models locally using Ollama without requiring paid API keys.
+
+## 🧠 What I Learned Today
+
+As part of my AI Engineer learning journey, I studied and implemented the following concepts:
+
+| Concept | What I Learned |
+|---|---|
+| System Prompts | How to define AI behaviour and instructions |
+| User Prompts | How users provide input to an AI model |
+| Prompt Engineering | How to design effective prompts |
+| Structured Outputs | How to generate responses in a predefined format |
+| JSON | How to represent structured information |
+| JSON Schema | How to define the expected output structure |
+| Pydantic | How to validate structured data |
+| LLM Integration | How to connect Python applications with LLMs |
+| Ollama | How to run AI models locally |
+
+## 🛠️ Tech Stack
 
 - Python
 - Ollama
 - Llama 3.2
 - Pydantic
 - Streamlit
-- JSON Schema
+- JSON
 
-## Requirements
+## ⚙️ How It Works
 
-- Python 3.10 or newer
-- Ollama installed and running
-- The `llama3.2` model downloaded
+1. User enters unstructured text.
+2. System Prompt defines the AI's behaviour.
+3. User Prompt provides the information to analyse.
+4. Llama 3.2 processes the text.
+5. AI generates structured JSON.
+6. Pydantic validates the response.
+7. Streamlit displays the extracted information.
 
-## Setup
+## 📂 Project Structure
 
-### 1. Download the project
-
-Extract the ZIP file and open the project folder in VS Code.
-
-### 2. Create and activate a virtual environment (recommended)
-
-Windows:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
+```text
+ai-information-extractor/
+│
+├── main.py
+├── extractor.py
+├── prompts.py
+├── models.py
+├── requirements.txt
+├── README.md
+├── sample_input.txt
+└── .gitignore
 ```
 
-macOS/Linux:
+## 🚀 Installation and Execution
+
+### 1. Clone the repository
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/YOUR_USERNAME/ai-information-extractor.git
 ```
 
-### 3. Install Python dependencies
+### 2. Navigate to the project
+
+```bash
+cd ai-information-extractor
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Install and start Ollama
+### 4. Download the LLM
 
-Install Ollama from https://ollama.com/.
-
-Download the model:
+Install Ollama and run:
 
 ```bash
 ollama pull llama3.2
-```
-
-Make sure the Ollama service is running. If needed, start it with:
-
-```bash
-ollama serve
 ```
 
 ### 5. Run the application
@@ -76,46 +109,67 @@ ollama serve
 streamlit run main.py
 ```
 
-Open the local address shown in your terminal (usually http://localhost:8501).
-
-## Example input
+## 💡 Example Input
 
 ```text
-My name is Rahul Kumar. I am pursuing B.E. in Information Science.
-I know Python, SQL and Machine Learning. I live in Bangalore.
+My name is Rahul Kumar.
+
+I am pursuing B.E. in Information Science.
+
+I know Python, SQL, Machine Learning and FastAPI.
+
+I live in Bangalore, Karnataka.
 ```
 
-The app returns the extracted fields as structured JSON.
+## 📤 Example Structured Output
 
-## Project structure
-
-```text
-ai-information-extractor/
-├── main.py
-├── extractor.py
-├── prompts.py
-├── models.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+```json
+{
+    "name": "Rahul Kumar",
+    "education": "B.E. Information Science",
+    "skills": [
+        "Python",
+        "SQL",
+        "Machine Learning",
+        "FastAPI"
+    ],
+    "location": "Bangalore, Karnataka"
+}
 ```
 
-## How it works
+*The actual output depends on the information provided.*
 
-1. The user pastes text into the Streamlit interface.
-2. `prompts.py` supplies the system instructions.
-3. `extractor.py` sends the instructions and user text to Ollama.
-4. The Pydantic model generates the JSON schema used for the response format.
-5. Pydantic validates the returned data.
-6. Streamlit displays the result and provides a JSON download.
+## 📚 My Learning Journey
 
-## Important notes
+I believe learning technology is not just about understanding concepts but also about implementing them.
 
-- This project runs the LLM locally through Ollama; it does not require a paid API key.
-- The first model download requires an internet connection and sufficient disk space.
-- Model outputs can still omit or misinterpret details. Review extracted information before using it.
-- The application processes the text you provide. Avoid pasting sensitive personal information unless you are comfortable processing it locally.
+Every day, I am learning new AI concepts and converting that knowledge into practical projects.
 
-## Learning outcomes
+My goal is to become an AI Engineer, develop real-world applications and secure a good internship opportunity.
 
-This project demonstrates system prompts, user prompts, JSON Schema, structured LLM outputs, Pydantic validation and local LLM integration.
+This project is another step towards that goal.
+
+## 👨‍💻 About Me
+
+**Likhith R**
+
+5th Semester – Information Science and Engineering (ISE)
+
+Don Bosco Institute of Technology (DBIT), Bengaluru, Karnataka.
+
+Aspiring AI Engineer | Python Developer | AI & ML Enthusiast
+
+Currently exploring:
+
+- Artificial Intelligence
+- Machine Learning
+- Large Language Models
+- Natural Language Processing
+- Generative AI
+- AI Agents
+
+**Learning. Building. Improving. Every Single Day. 🚀**
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
